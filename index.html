@@ -666,10 +666,42 @@ footer{background:var(--night2);color:#F4EADA;padding:clamp(3.4rem,7vw,5rem) 0 2
 
 /* ===== CTA ===== */
 .cta{text-align:center}
-.cta .fc{font-size:clamp(1.2rem,3.1vw,1.72rem);font-weight:600;line-height:2.15;
-  letter-spacing:.15em;text-indent:.15em;margin-bottom:1rem;color:#FBF4E7}
+.cta .fc{font-size:clamp(1.28rem,3.4vw,1.95rem);font-weight:600;line-height:2.1;
+  letter-spacing:.15em;text-indent:.15em;margin-bottom:.9rem;color:#FBF4E7}
 .cta .fc .hi{color:var(--hi-glow);text-shadow:0 0 22px rgba(255,106,61,.42)}
-.cta .fs{margin-bottom:2.4rem}
+.cta-sub{font-family:var(--serif);font-size:clamp(.98rem,2.3vw,1.2rem);line-height:2.2;
+  letter-spacing:.12em;text-indent:.12em;color:rgba(244,234,218,.9)}
+.cta .fs{margin-bottom:2.6rem;color:rgba(244,234,218,.72)}
+.cta .fs .hi{color:var(--kin-glow)}
+.cta .fs .l{display:block}
+
+/* 結びの祈り。灯心を一本立て、二文がゆっくり浮かぶ */
+.wish{position:relative;max-width:40rem;margin:clamp(2.8rem,6vw,4.4rem) auto;
+  padding-top:clamp(2.6rem,5.5vw,3.8rem)}
+.wick{position:absolute;left:50%;top:0;width:1px;height:clamp(1.7rem,3.6vw,2.5rem);
+  margin-left:-.5px;background:linear-gradient(var(--kin-deep),var(--hi))}
+.wick::after{content:"";position:absolute;left:50%;bottom:-3px;width:7px;height:7px;
+  margin-left:-3.5px;border-radius:50%;background:var(--hi-glow);
+  box-shadow:0 0 10px 3px rgba(255,106,61,.55),0 0 26px 9px rgba(235,206,134,.2)}
+.rv.in .wick::after{animation:wickBreathe 4.6s var(--e) 1s infinite}
+@keyframes wickBreathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.22);opacity:1}}
+.wish::before{content:"";position:absolute;left:50%;top:clamp(1.4rem,3.2vw,2.2rem);
+  width:min(150%,46rem);aspect-ratio:2.6/1;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,106,61,.13) 0%,
+    rgba(255,106,61,.05) 34%,rgba(255,106,61,.015) 58%,transparent 80%)}
+.wl{position:relative;font-family:var(--serif);
+  font-size:clamp(.95rem,2.2vw,1.12rem);line-height:2.5;letter-spacing:.11em;
+  text-indent:.11em;color:rgba(244,234,218,.8);
+  opacity:0;transform:translateY(.8rem);filter:blur(5px);
+  transition:opacity 1.5s var(--e),transform 1.5s var(--e),filter 1.5s var(--e)}
+.rv.in .wl{opacity:1;transform:none;filter:blur(0)}
+.rv.in .wl:nth-of-type(1){transition-delay:.25s}
+.rv.in .wl:nth-of-type(2){transition-delay:.75s}
+.wl+.wl{margin-top:1.5rem}
+@media (prefers-reduced-motion:reduce){
+  .wl{opacity:1;transform:none;filter:none}
+  .wick::after{animation:none}
+}
 
 @media (max-width:980px){
   .sgrid{grid-template-columns:1fr}
@@ -963,10 +995,29 @@ footer{background:var(--night2);color:#F4EADA;padding:clamp(3.4rem,7vw,5rem) 0 2
 <section class="night cta" id="contact">
   <div class="narrow">
     <p class="fc rv">
-      <span class="nb">あなたの人生にも、</span><br class="sp-br">
-      <span class="nb">まだ出逢っていない</span><span class="nb"><span class="hi">燈</span>があります。</span>
+      <span class="nb">どんなひとにも、</span><br class="sp-br">
+      <span class="nb">変わるタイミングはあります。</span>
     </p>
-    <p class="lead fs rv d1"><span class="nb">相談も、雑談も、</span><span class="nb">まずは一度話すことから。</span></p>
+    <p class="cta-sub rv d1">
+      <span class="nb">その一歩に、燈心は</span><span class="nb">何度でも手を差し伸べます。</span>
+    </p>
+
+    <div class="wish rv d2">
+      <span class="wick" aria-hidden="true"></span>
+      <p class="wl">
+        <span class="nb">いつかきっと私たちの挑戦が、</span><br>
+        <span class="nb">だれかの心や、生活に</span><span class="nb">新たな変化を生み出していきますように。</span>
+      </p>
+      <p class="wl">
+        <span class="nb">ここで生まれたつながりが、</span><span class="nb">新たな物語となり、</span><br>
+        <span class="nb">これからも続いていきますように。</span>
+      </p>
+    </div>
+
+    <p class="lead fs rv d3">
+      <span class="l"><span class="nb">あなたの人生にも、</span><span class="nb">まだ出逢っていない<span class="hi">燈</span>があります。</span></span>
+      <span class="l"><span class="nb">相談も、雑談も、</span><span class="nb">まずは一度話すことから。</span></span>
+    </p>
     <a href="https://forms.gle/AdstYFuuyrrXZKeB6" target="_blank" rel="noopener" class="btn btn-hi rv d2">まずは話してみる<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
   </div>
 </section>
