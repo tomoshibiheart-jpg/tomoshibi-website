@@ -112,7 +112,7 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
 
 /* ===== ヘッダー ===== */
 .site{position:fixed;inset:0 0 auto 0;z-index:1001;display:flex;align-items:center;
-  justify-content:space-between;padding:1rem clamp(1.4rem,5vw,3rem);
+  gap:1rem;justify-content:space-between;padding:1rem clamp(1.4rem,5vw,3rem);
   transition:background .45s var(--e),box-shadow .45s var(--e),padding .45s var(--e)}
 .site.sc{padding:.6rem clamp(1.4rem,5vw,3rem);background:rgba(249,246,239,.94);
   backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-l)}
@@ -136,7 +136,8 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
   margin-top:.1rem}
 .site.sc .bname{font-size:.92rem}
 .hact{display:flex;align-items:center;gap:clamp(.7rem,1.8vw,1.1rem)}
-.cpill{display:inline-flex;align-items:center;gap:.6rem;padding:.78rem 1.5rem;border-radius:100px;
+.cpill{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  padding:.78rem 1.5rem;border-radius:100px;white-space:nowrap;flex-shrink:0;
   border:1px solid var(--line-l2);font-size:.82rem;letter-spacing:.12em;color:var(--sumi);
   position:relative;overflow:hidden;isolation:isolate;
   transition:color .4s var(--e),border-color .4s var(--e),transform .45s var(--e2)}
@@ -380,6 +381,30 @@ footer{background:var(--night2);color:#F4EADA;padding:clamp(3.4rem,7vw,5rem) 0 2
   letter-spacing:.32em;text-indent:.32em;color:rgba(216,194,135,.5)}
 
 /* ===== 画面幅 ===== */
+/* ===== 狭い画面のヘッダー ===== */
+@media (max-width:760px){
+  .site,.site.sc{padding-left:1.1rem;padding-right:1.1rem}
+  .brand{min-width:0}
+  .cpill{padding:.72rem 1.05rem;gap:.42rem;font-size:.76rem;letter-spacing:.06em}
+}
+@media (max-width:620px){
+  /* 文字を入れると折り返して崩れるので、丸いアイコンだけにする */
+  .cpill{width:42px;height:42px;padding:0;gap:0;border-radius:50%}
+  .cpill .t{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .cpill svg{width:18px;height:18px}
+  .cpill::before{border-radius:50%}
+  .hact{gap:.85rem}
+  .bname{font-size:.94rem;letter-spacing:.1em}
+  .site.sc .bname{font-size:.88rem}
+  .bsub{letter-spacing:.24em}
+  .brand .mk{width:30px;height:30px}
+}
+@media (max-width:360px){
+  .bname{font-size:.88rem}
+  .bsub{font-size:.54rem;letter-spacing:.2em}
+}
+
 @media (max-width:700px){
   .sp-br{display:inline}
   .lead br:not(.sp-br),.stitle br:not(.sp-br){display:none}
@@ -737,7 +762,7 @@ footer{background:var(--night2);color:#F4EADA;padding:clamp(3.4rem,7vw,5rem) 0 2
   <a href="#top" class="brand"><span class="mk logo-mark"></span>
     <span class="bwrap"><span class="bname">株式会社燈心</span><span class="bsub">Tomoshibi</span></span></a>
   <div class="hact">
-    <a href="https://forms.gle/AdstYFuuyrrXZKeB6" target="_blank" rel="noopener" class="cpill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>お問い合わせ</a>
+    <a href="https://forms.gle/AdstYFuuyrrXZKeB6" target="_blank" rel="noopener" class="cpill" aria-label="お問い合わせ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg><span class="t">お問い合わせ</span></a>
     <button class="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
 </header>
